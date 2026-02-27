@@ -6,11 +6,29 @@ from django.contrib import messages
 # Create your views here.
 
 def home(req):
+    user=User.objects.all
     products=Product.objects.filter(trending=1)
     return render(req,"shop/index.html",{"products":products})
 
-def login(req):
-    return render(req,"shop/login.html")
+# def logout_page(req):
+#     if req.user.is_authenticate:
+#       logout(req)
+#       messages.success(req,"Logged Out Successfully")
+#     return redirect("/")
+
+# def login_page(req):
+#     if req.method=='POST':
+#         name=req.POST.get('username')
+#         pwd=req.POST.get('password')
+#         user=authenticate(req,username=name,password=pwd)
+#         if user is not None:
+#            login(req,user)
+#            messages.success(req,"Logged in Successfully")
+#            return redirect("/")
+#         else:
+#            messages.error(req,"Invalid User Name or Password")
+#            return redirect("/login")
+#     return render(req,"shop/login.html")
 
 
 def register(req):
@@ -19,13 +37,9 @@ def register(req):
        form=CustomUserForm(req.POST)
        if form.is_valid():
           form.save()
-          messages.success(req,"Registration Success You Can Login Now...!")
-          return redirect('/login')
-          
+          messages.success(req,"Registration Successfully direct into collections ...!")
+          return redirect('/collections')
     return render(req,"shop/register.html",{'form':form})
-
-def login(req):
-    return render(req,"shop/login.html")
 
 def collections(req):
     catagory=Catagory.objects.filter(status=0)
